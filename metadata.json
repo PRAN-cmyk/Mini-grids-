@@ -1,0 +1,6 @@
+{
+  "name": "Neon Circuit: City Rivals",
+  "description": "High-octane 3D neon street racing game with custom sports cars, cyber city circuits, upgrades, rivals, and live telemetry HUD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

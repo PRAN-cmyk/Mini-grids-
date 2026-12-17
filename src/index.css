@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #05070e;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.95);
+  paint-order: stroke fill;
+}
+
+@keyframes speed-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes podium-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-result-card {
+  animation: podium-rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-countdown {
+  animation: speed-flash 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hud-rain-streak {
+  0% {
+    transform: translate3d(0, -18%, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 18%, 0);
+  }
+}
+
+@keyframes hud-fog-drift {
+  0% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  50% {
+    transform: translate3d(3%, 1.5%, 0);
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0);
+  }
+}
+
+.hud-rain-layer-fast {
+  animation: hud-rain-streak 0.42s linear infinite;
+  will-change: transform;
+}
+
+.hud-rain-layer-slow {
+  animation: hud-rain-streak 0.68s linear infinite;
+  will-change: transform;
+}
+
+.hud-fog-drift {
+  animation: hud-fog-drift 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-rain-layer-fast,
+  .hud-rain-layer-slow,
+  .hud-fog-drift {
+    animation: none;
+  }
+}
+
+/* Custom sleek scrollbar for garage/modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.45);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.75);
+}
